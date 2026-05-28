@@ -1,16 +1,238 @@
-    /* Ajuste para que el área de texto se vea bien y sea cómoda */
-    textarea {
-        resize: vertical;
-        min-height: 300px;
-        line-height: 1.6;
-    }
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Trabajo - Deterioro Ambiental</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        
+        /* Estilos específicos para generar un PDF limpio */
+        @media print {
+            body {
+                background-color: #ffffff;
+                color: #000;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .page-break {
+                page-break-inside: avoid;
+            }
+            .print-mirror {
+                /* Asegura que el texto se vea exactamente como fue escrito y no se corte */
+                white-space: pre-wrap; 
+                word-wrap: break-word;
+                border: 1px solid #d1d5db;
+                padding: 1rem;
+                border-radius: 0.375rem;
+                min-height: 80px;
+                background-color: #f9fafb;
+            }
+            /* Ocultar sombras y bordes innecesarios en la impresión */
+            .shadow-sm, .shadow-md {
+                box-shadow: none !important;
+            }
+            .border-green-100 {
+                border-color: #d1d5db !important;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen p-4 md:p-8">
 
-    /* Marca de agua o aviso visual */
-    .security-notice {
-        font-size: 0.75rem;
-        color: #ef4444;
-        font-weight: bold;
-        margin-bottom: 0.5rem;
-    }
-</style>
+    <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-md overflow-hidden print:shadow-none">
+        
+        <!-- Encabezado Principal -->
+        <header class="bg-green-700 text-white p-6 text-center print:bg-white print:text-black print:border-b-2 print:border-green-700">
+            <h1 class="text-2xl md:text-3xl font-bold mb-2">Hoja de Trabajo: El Deterioro Ambiental</h1>
+            <p class="text-green-100 print:text-gray-600">Reflexión y Análisis sobre Nuestro Impacto en el Planeta</p>
+        </header>
 
+        <!-- Datos del Estudiante -->
+        <div class="p-6 border-b border-gray-200 bg-gray-50 print:bg-white print:border-b-0">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Nombre Completo del Estudiante:</label>
+                    <input type="text" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent print:border-b print:border-t-0 print:border-l-0 print:border-r-0 print:rounded-none print:px-0" placeholder="Escribe tu nombre y apellidos">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Grado/Sección:</label>
+                        <input type="text" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent print:border-b print:border-t-0 print:border-l-0 print:border-r-0 print:rounded-none print:px-0" placeholder="Ej. 1ro A">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">Fecha:</label>
+                        <input type="date" class="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent print:border-b print:border-t-0 print:border-l-0 print:border-r-0 print:rounded-none print:px-0">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instrucciones Generales (Solo pantalla) -->
+        <div class="p-6 bg-yellow-50 border-l-4 border-yellow-400 no-print">
+            <h2 class="text-lg font-bold text-yellow-800 mb-2">Instrucciones:</h2>
+            <ul class="list-disc list-inside text-yellow-700 space-y-1">
+                <li>Lee cuidadosamente cada pregunta antes de responder.</li>
+                <li>Desarrolla tus respuestas de forma clara y profunda.</li>
+                <li><strong>El copiado y pegado (Copy/Paste) está deshabilitado.</strong> Debes redactar las respuestas con tus propias palabras.</li>
+                <li>El espacio se ajustará automáticamente a medida que escribas.</li>
+            </ul>
+        </div>
+
+        <main class="p-6 space-y-8">
+            
+            <!-- Pregunta 1 -->
+            <div class="question-card page-break">
+                <h3 class="text-lg font-semibold text-green-800 mb-3">1. ¿Qué entiendes por deterioro ambiental y cuáles son las principales actividades humanas que lo provocan en tu comunidad?</h3>
+                <div class="relative input-group">
+                    <textarea class="student-answer w-full p-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none print:hidden" rows="3" placeholder="Redacta tu respuesta aquí..."></textarea>
+                    <!-- Contenedor espejo para la impresión (Asegura que el texto largo no se corte) -->
+                    <div class="print-mirror hidden print:block text-gray-800"></div>
+                    <p class="paste-warning text-red-600 text-sm mt-1 font-medium transition-opacity duration-300 opacity-0 absolute -bottom-6">
+                        ⚠️ Acción bloqueada: Por favor, escribe la respuesta con tus propias palabras.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div class="question-card page-break mt-8">
+                <h3 class="text-lg font-semibold text-green-800 mb-3">2. Explica con tus propias palabras: ¿Cómo afecta la contaminación de ríos y mares a los ecosistemas y a la salud humana?</h3>
+                <div class="relative input-group">
+                    <textarea class="student-answer w-full p-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none print:hidden" rows="3" placeholder="Redacta tu respuesta aquí..."></textarea>
+                    <div class="print-mirror hidden print:block text-gray-800"></div>
+                    <p class="paste-warning text-red-600 text-sm mt-1 font-medium transition-opacity duration-300 opacity-0 absolute -bottom-6">
+                        ⚠️ Acción bloqueada: Por favor, escribe la respuesta con tus propias palabras.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div class="question-card page-break mt-8">
+                <h3 class="text-lg font-semibold text-green-800 mb-3">3. La deforestación es un problema grave a nivel mundial. ¿De qué manera la tala inmoderada de árboles contribuye al cambio climático?</h3>
+                <div class="relative input-group">
+                    <textarea class="student-answer w-full p-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none print:hidden" rows="3" placeholder="Redacta tu respuesta aquí..."></textarea>
+                    <div class="print-mirror hidden print:block text-gray-800"></div>
+                    <p class="paste-warning text-red-600 text-sm mt-1 font-medium transition-opacity duration-300 opacity-0 absolute -bottom-6">
+                        ⚠️ Acción bloqueada: Por favor, escribe la respuesta con tus propias palabras.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div class="question-card page-break mt-8">
+                <h3 class="text-lg font-semibold text-green-800 mb-3">4. El manejo inadecuado de la basura genera impactos negativos en la tierra, agua y aire. ¿Qué soluciones propones para reducir la cantidad de desechos que generamos diariamente?</h3>
+                <div class="relative input-group">
+                    <textarea class="student-answer w-full p-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none print:hidden" rows="3" placeholder="Redacta tu respuesta aquí..."></textarea>
+                    <div class="print-mirror hidden print:block text-gray-800"></div>
+                    <p class="paste-warning text-red-600 text-sm mt-1 font-medium transition-opacity duration-300 opacity-0 absolute -bottom-6">
+                        ⚠️ Acción bloqueada: Por favor, escribe la respuesta con tus propias palabras.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Pregunta 5 -->
+            <div class="question-card page-break mt-8">
+                <h3 class="text-lg font-semibold text-green-800 mb-3">5. Pensando en el desarrollo sostenible, ¿qué acciones cotidianas puedes empezar a realizar hoy mismo en tu hogar y escuela para proteger el medio ambiente?</h3>
+                <div class="relative input-group">
+                    <textarea class="student-answer w-full p-4 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent resize-none print:hidden" rows="3" placeholder="Redacta tu respuesta aquí..."></textarea>
+                    <div class="print-mirror hidden print:block text-gray-800"></div>
+                    <p class="paste-warning text-red-600 text-sm mt-1 font-medium transition-opacity duration-300 opacity-0 absolute -bottom-6">
+                        ⚠️ Acción bloqueada: Por favor, escribe la respuesta con tus propias palabras.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Sección de Descarga e Instrucciones Finales (No se imprime) -->
+        <footer class="bg-gray-100 p-8 border-t border-gray-200 mt-4 no-print rounded-b-xl">
+            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                    <svg class="w-6 h-6 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Instrucciones para enviar tu reporte
+                </h3>
+                <ol class="list-decimal list-inside space-y-3 text-gray-700">
+                    <li>Verifica que tus <strong>datos personales</strong> en la parte superior estén completos.</li>
+                    <li>Revisa que hayas respondido a todas las preguntas de manera clara.</li>
+                    <li>Haz clic en el botón verde <strong>"Generar y Descargar Reporte"</strong> de abajo.</li>
+                    <li>En la ventana que aparecerá, busca la opción "Destino" o "Impresora" y selecciona <strong>"Guardar como PDF"</strong>.</li>
+                    <li>Guarda el archivo en tu dispositivo con tu nombre y compártelo con tu docente por la plataforma indicada.</li>
+                </ol>
+            </div>
+
+            <div class="text-center">
+                <button onclick="prepararYDescargar()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition hover:scale-105 focus:outline-none focus:ring-4 focus:ring-green-300 text-lg flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Generar y Descargar Reporte PDF
+                </button>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const textareas = document.querySelectorAll('.student-answer');
+
+            textareas.forEach(textarea => {
+                
+                // 1. Prevención de Copiar y Pegar
+                textarea.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    mostrarAviso(textarea);
+                });
+
+                // Prevenir arrastrar y soltar texto externo
+                textarea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    mostrarAviso(textarea);
+                });
+
+                // 2. Auto-expansión y Sincronización para el PDF
+                textarea.addEventListener('input', function() {
+                    // Auto-expansión dinámica
+                    this.style.height = 'auto';
+                    this.style.height = (this.scrollHeight) + 'px';
+
+                    // Sincronizar texto con el contenedor espejo
+                    // El contenedor espejo es el que se mostrará al imprimir/guardar PDF
+                    const mirror = this.parentElement.querySelector('.print-mirror');
+                    if(mirror) {
+                        mirror.textContent = this.value;
+                    }
+                });
+            });
+        });
+
+        // Función para mostrar la advertencia temporal de copiado
+        function mostrarAviso(elementoTextarea) {
+            const warning = elementoTextarea.parentElement.querySelector('.paste-warning');
+            if(warning) {
+                warning.classList.remove('opacity-0');
+                
+                // Ocultar la advertencia después de 3.5 segundos
+                setTimeout(() => {
+                    warning.classList.add('opacity-0');
+                }, 3500);
+            }
+        }
+
+        // Función que invoca el diálogo de impresión para guardar como PDF
+        function prepararYDescargar() {
+            // Un pequeño retraso asegura que cualquier renderizado pendiente (como alturas) se complete
+            setTimeout(() => {
+                window.print();
+            }, 200);
+        }
+    </script>
+</body>
+</html>
